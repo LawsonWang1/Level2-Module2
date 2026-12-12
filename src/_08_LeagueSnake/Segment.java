@@ -9,5 +9,11 @@ package _08_LeagueSnake;
  * 2. Add a constructor with parameters to initialize each variable.
  */
 public class Segment {
-    
+	int xLocation;
+	int yLocation;
+
+	Segment(int xLocation, int yLocation) {
+		this.xLocation = xLocation;
+		this.yLocation = yLocation;
+	}
 }
