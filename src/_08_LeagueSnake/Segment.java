@@ -3,17 +3,17 @@ package _08_LeagueSnake;
 /*
  * This class will be used to represent each part of the moving snake.
  * 
- * 1. Add x and y member variables.
+ * 1. Add X and y member variables.
  *    They will hold the corner location of each segment of the snake.
  * 
  * 2. Add a constructor with parameters to initialize each variable.
  */
 public class Segment {
-	int xLocation;
-	int yLocation;
+	int x;
+	int y;
 
-	Segment(int xLocation, int yLocation) {
-		this.xLocation = xLocation;
-		this.yLocation = yLocation;
+	Segment(int x, int y) {
+		this.x = x;
+		this.y = y;
 	}
 }
