@@ -17,7 +17,7 @@ public class LeagueSnake extends PApplet {
     int foodX;
     int foodY;
     int direction = UP;
-    int pieces = 0;
+    int pieces = 1;
     ArrayList <Segment> tail = new ArrayList<Segment>();
     /*
      * Setup methods
@@ -51,9 +51,11 @@ public class LeagueSnake extends PApplet {
 
     @Override
     public void draw() {
+    	
         background(10,160,20);
         drawFood();
         drawSnake();
+        drawScore();
         eat();
         move();
     }
@@ -68,6 +70,7 @@ public class LeagueSnake extends PApplet {
         // Draw the head of the snake followed by its tail
     	fill(10,90,256);
     	rect(head.x,head.y,10,10);
+    	manageTail();
     }
 
     void drawTail() {
@@ -76,6 +79,12 @@ public class LeagueSnake extends PApplet {
     	  rect(s.x,s.y,10,10);
       }
        
+    }
+    
+    void drawScore() {
+    	textSize(16);
+    	fill(255,255,255,100);
+    	text("Score: " + pieces, 5, 20);
     }
 
     /*
@@ -104,8 +113,10 @@ public class LeagueSnake extends PApplet {
       	  }
       	  
         }
-    	if (crash = true) {
+    	if (crash == true) {
     		tail = new ArrayList<Segment>();
+    		pieces = 1;
+    	
     	}
     }
 
@@ -118,23 +129,22 @@ public class LeagueSnake extends PApplet {
     @Override
     public void keyPressed() {
         // Set the direction of the snake according to the arrow keys pressed
-        if (keyCode == UP) {
+        if (keyCode == UP && direction != DOWN) {
         	direction = UP;
         }
-        if (keyCode == DOWN) {
+        if (keyCode == DOWN && direction != UP) {
         	direction = DOWN;
         }
-        if (keyCode == LEFT) {
+        if (keyCode == LEFT && direction != RIGHT) {
         	direction = LEFT;
         }
-        if (keyCode == RIGHT) {
+        if (keyCode == RIGHT && direction != LEFT) {
         	direction = RIGHT;
         }
     }
 
     void move() {
         // Change the location of the Snake head based on the direction it is moving.
-
         
         if (direction == UP) {
             // Move head up
@@ -171,8 +181,8 @@ public class LeagueSnake extends PApplet {
         // food appear
         if (foodX == head.x && foodY == head.y) {
         	pieces++;
-        	foodX = ((int)random(50)*10);
-        	foodY = ((int)random(50)*10);
+        	dropFood();
+        	tail.add(new Segment(head.x,head.y));
         }
     }
 
